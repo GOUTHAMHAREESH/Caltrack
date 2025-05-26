@@ -26,21 +26,22 @@
 
       if (Object.keys(validationErrors).length === 0) {
         axios.post('http://localhost:8081/login', { username, password })
-          .then(res => {
-            if (res.data === 'Success') {
-              setIsLoggedIn(true)
-              if (isAdmin) {
-                navigate('/Admin');
-              } else {
-                navigate('/UserDashboard');
-              }
-            } else if (res.data === 'No record') {
-              setStatus('Invalid Details');
-            }
-          })
-          .catch((err) => {
-            console.log("Error occurred:", err);
-          });
+  .then(res => {
+    if (res.data.status === 'Success') {
+      setIsLoggedIn(true);
+      if (isAdmin) {
+        navigate('/Admin');
+      } else {
+        navigate('/UserDashboard');
+      }
+    } else {
+      setStatus('Invalid Details');
+    }
+  })
+  .catch((err) => {
+    console.log("Error occurred:", err);
+  });
+
       }
     }
 

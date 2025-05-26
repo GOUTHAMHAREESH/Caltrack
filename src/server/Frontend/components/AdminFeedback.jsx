@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import '../Styles/Admin.css'; // Import the CSS file
+import '../Styles/Admin.css';
 
 function AdminFeedback() {
   const [feedbacks, setFeedbacks] = useState([]);
@@ -8,12 +8,12 @@ function AdminFeedback() {
   useEffect(() => {
     const fetchFeedbacks = async () => {
       try {
-        const response = await fetch('http://localhost:8081/feedback');
+        const response = await fetch('http://localhost:8081/api/complaints');
         const data = await response.json();
         if (response.ok) {
           setFeedbacks(data);
         } else {
-          setError(data.error);
+          setError(data.error || 'Failed to load feedbacks.');
         }
       } catch (error) {
         setError('An error occurred while fetching feedbacks. Please try again later.');
@@ -25,11 +25,11 @@ function AdminFeedback() {
 
   const deleteFeedback = async (id) => {
     try {
-      const response = await fetch(`http://localhost:8081/feedback/${id}`, {
+      const response = await fetch(`http://localhost:8081/api/complaints/${id}`, {
         method: 'DELETE',
       });
       if (response.ok) {
-        setFeedbacks(prevFeedbacks => prevFeedbacks.filter(feedback => feedback.id !== id));
+        setFeedbacks(prev => prev.filter(fb => fb.id !== id));
       } else {
         const data = await response.json();
         setError(data.error || 'An error occurred while deleting the feedback.');
@@ -42,7 +42,7 @@ function AdminFeedback() {
   return (
     <div className='container-padding'>
       <div className="admin-feedback-container">
-        <h1 className="admin-feedback-title pt-5 mt-4">Customer Feedbacks</h1>
+        <h1 className="admin-feedback-title pt-5 mt-4">Customer Complaints</h1>
         {error && <p className="error-message">{error}</p>}
         <div className="feedback-list">
           {feedbacks.map(feedback => (
@@ -53,12 +53,13 @@ function AdminFeedback() {
               >
                 &times;
               </button>
-              <h2 className="feedback-name">Name: {feedback.name}</h2>
+              <h2 className="feedback-name">Username: {feedback.username}</h2>
               <p className="feedback-message">
-                <span>Message:</span><br />
-                {feedback.message}
+                <strong>Complaint : </strong>{feedback.complaint}<br />
+                
               </p>
-              <p className="feedback-date">{new Date(feedback.created_at).toLocaleString()}</p>
+              {/* If you add a timestamp column like `created_at`, you can show time here */}
+              {/* <p className="feedback-date">{new Date(feedback.created_at).toLocaleString()}</p> */}
             </div>
           ))}
         </div>

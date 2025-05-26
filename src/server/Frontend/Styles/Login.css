@@ -1,10 +1,9 @@
-/* Styles/Login.css */
-
 .container-div {
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
+    align-items: flex-start; /* Changed from center to start */
+    min-height: 100vh;
+    padding-top: 80px; /* Push content below the navbar */
     background-image: url('../images/Loginbg.jpg');
     background-size: cover;
     background-position: center;
@@ -12,6 +11,7 @@
     transform: translateY(-20px);
     transition: opacity 500ms, transform 500ms;
 }
+
 
 .container-div.loaded {
     opacity: 1;
@@ -28,48 +28,52 @@
 
 .logbox {
     width: 420px;
-    background-color: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    background-color: rgba(18, 18, 18, 0.85);
+    border: 2px solid #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
     backdrop-filter: blur(30px);
     border-radius: 20px;
-    padding: 50px 40px;
+    padding: 30px 30px; /* Reduced from 50px 40px */
     font-family: "Poppins", sans-serif;
-    position: relative; /* Ensure relative positioning for absolute child */
+    position: relative;
+    color: #FFD700;
 }
+
 
 .logbox h1 {
     font-size: 36px;
     text-align: center;
     margin-bottom: 30px;
+    color: #FFD700; /* Yellow heading */
 }
 
 .input-box {
     position: relative;
     width: 100%;
-    height: 50px;
-    margin-bottom: 30px;
+    height: 45px; /* Reduced from 50px */
+    margin-bottom: 20px; /* Reduced from 30px */
 }
+
 
 .input-box input {
     border-radius: 40px;
     width: 100%;
     height: 100%;
     background: transparent;
-    border: 1px solid black;
+    border: 1px solid #FFD700; /* Yellow border */
     outline: none;
     font-size: 16px;
-    color: black;
+    color: white; /* White input text */
     padding: 20px 45px 20px 20px;
 }
 
 .input-box input::placeholder {
-    color: black;
+    color: #FFD700; /* Yellow placeholders */
 }
 
 .input-box:focus {
     outline: none;
-    border: 2px solid rgba(0, 0, 0, 0.4);
+    border: 2px solid #fff; /* White border on focus */
 }
 
 .input-box:focus::placeholder {
@@ -82,67 +86,68 @@
     top: 50%;
     transform: translateY(-50%);
     font-size: 16px;
+    color: #FFD700; /* Yellow icons */
 }
 
 .logbox button {
     width: 100%;
     height: 45px;
-    background-color: #e0e0e0;
+    background-color: #FFD700; /* Yellow button */
     border: none;
     outline: none;
     border-radius: 40px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
     cursor: pointer;
     font-size: 16px;
-    color: #333;
+    color: #121212; /* Dark text on yellow */
     font-weight: 700;
     transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
 .logbox button:hover {
-    background-color: #014137;
-    color: white;
+    background-color: #014137; /* Dark green on hover */
+    color: #FFD700; /* Yellow text on dark hover */
 }
 
 .logbox .register-link {
     font-size: 14.5px;
     text-align: center;
     margin: 20px 0 15px;
+    color: white;
 }
 
 .register-link p a {
     text-decoration: none;
     font-weight: 600;
-    color: inherit;
+    color: #FFD700;
 }
 
 .register-link p a:hover {
     text-decoration: underline;
+    color: #fff;
 }
 
 .register-link p {
     font-size: 14px;
-    color: black;
+    color: #ddd;
 }
 
 .admin-link {
     font-size: large;
     text-align: center;
-    color: inherit;
+    color: #FFD700;
     cursor: pointer;
 }
 
 .admin-link span {
     text-decoration: underline;
-    color: inherit;
+    color: #FFD700;
     transition: color 0.2s ease-in-out;
 }
 
 .admin-link span:hover {
-    color: #e4cdb4;
+    color: #fff;
 }
-
-
 
 .success-message {
     position: absolute;
@@ -152,7 +157,7 @@
     text-align: center;
 }
 
-.success-message p{
-    color: #e4cdb4;
+.success-message p {
+    color: #FFD700;
     font-size: 20px;
 }

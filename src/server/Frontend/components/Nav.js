@@ -4,6 +4,9 @@ import '../Styles/Nav.css';
 
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 
+// Import your Taxitel logo
+import taxitelLogo from '../images/Taxitel-logo.png';
+
 function Nav({ isLoggedIn, setIsLoggedIn }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,10 +19,11 @@ function Nav({ isLoggedIn, setIsLoggedIn }) {
   return (
     <div className='p-3' id='header'>
       <img
-        alt="Harbinger logo top"
-        className="img-responsive logo-top mx-auto d-block p-3"
-        src="https://static.spotapps.co/website_images/ab_websites/89070_website/logo.png"
-      />
+  alt="Taxitel logo"
+  className="logo"
+  src={taxitelLogo}
+/>
+
       <hr />
       <ul className='navlinks'>
         <li id="sidebar" className={location.pathname === '/' ? 'active home' : 'home'}>
@@ -29,15 +33,15 @@ function Nav({ isLoggedIn, setIsLoggedIn }) {
           <NavLink to="/Gallery">Gallery</NavLink>
         </li>
         <li id="sidebar" className={location.pathname === '/Menu' ? 'active' : ''}>
-          <NavLink to="/Menu">Menu</NavLink>
+          <NavLink to="/Menu">Available Cabs</NavLink>
         </li>
         {isLoggedIn && (
           <li id="scrolled-item" className={location.pathname === '/Feedbacks' ? 'active' : ''}>
-            <NavLink to="/Feedbacks">Feedbacks</NavLink>
+            <NavLink to="/Feedbacks">Complaints</NavLink>
           </li>
         )}
         <li id="sidebar" className={location.pathname === '/Reservation' ? 'active' : ''}>
-          <NavLink to="/Reservation">Reservation</NavLink>
+          <NavLink to="/Reservation">Cab Booking</NavLink>
         </li>
         <li id="sidebar" className={location.pathname === '/About' ? 'active about' : 'about'}>
           <NavLink to="/About">About</NavLink>

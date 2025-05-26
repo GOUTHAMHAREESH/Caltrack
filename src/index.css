@@ -1,14 +1,143 @@
-body {
+:root {
+  --primary-yellow: #FFD700;
+  --hover-yellow: #ffc107;
+  --dark-bg: #121212;
+  --light-text: #f8f9fa;
+  --accent-grey: #2c2c2c;
+}
+
+body, #root, .App {
+  background-color: var(--dark-bg) !important;
+  color: var(--light-text) !important;
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  
+}
+
+a {
+  color: var(--primary-yellow);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--hover-yellow);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-yellow);
+  font-weight: bold;
+}
+
+p {
+  color: var(--light-text);
+}
+
+button {
+  background-color: var(--primary-yellow);
+  color: #000;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--hover-yellow);
+  color: #000;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+  color: var(--primary-yellow);
+}
+
+/* Override Bootstrap primary buttons to use your colors */
+.btn-primary {
+  background-color: var(--primary-yellow) !important;
+  border-color: var(--primary-yellow) !important;
+  color: #000 !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--hover-yellow) !important;
+  border-color: var(--hover-yellow) !important;
+  color: #000 !important;
+}
+
+/* Navbar header overrides */
+#header {
+  background-color: var(--accent-grey);
+  top: 0;
+  width: 100%;
+  position: sticky;
+  z-index: 5;
+  padding: 1rem 0;
+}
+
+/* Additional improvements for navbar links */
+.navlinks {
+  list-style-type: none;
+  margin: 0;
+  padding-left: 70px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.navlinks li {
+  display: inline-block;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.navlinks li a {
+  display: block;
+  color: var(--light-text);
+  padding: 14px 16px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.navlinks li a:hover {
+  background-color: var(--primary-yellow);
+  border-radius: 5px;
+  color: #000;
+  padding: 14px 16px;
+}
+
+.navlinks .active {
+  background-color: var(--primary-yellow);
+  border-radius: 5px;
+  color: #000;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Login button styling */
+.login {
+  background-color: var(--primary-yellow);
+  color: #000;
+  border: 2px solid var(--primary-yellow);
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 500;
+  transition-duration: 0.4s;
+  float: inline-end;
+}
+
+.login:hover {
+  background-color: var(--hover-yellow);
+  color: #000;
+  border: 2px solid var(--hover-yellow);
 }

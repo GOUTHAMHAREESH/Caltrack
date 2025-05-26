@@ -17,7 +17,7 @@ function Slide() {
     const options = {
       root: null,
       rootMargin: '0px',
-      threshold: 0.3, // Adjust this threshold as needed
+      threshold: 0.3,
     };
 
     const handleIntersect = (entries, observer) => {
@@ -31,10 +31,8 @@ function Slide() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, options);
-
     const elements = document.querySelectorAll('.animate-on-scroll');
     elements.forEach((element) => observer.observe(element));
-
     return () => observer.disconnect();
   }, []);
 
@@ -44,49 +42,49 @@ function Slide() {
         <Carousel.Item className="p-0">
           <img className="d-block w-100" src={img1} alt="First slide" />
           <Carousel.Caption className="text-center">
-            <h5 className='text-dark'>Discover Our Culinary Delights</h5>
-            <p className='slide-para1'>Indulge in a world of flavors crafted with passion and creativity.</p>
+            <h5 className='text-dark'>Book Rides Effortlessly</h5>
+            <p className='slide-para1'>Plan your travel with comfort, speed, and style—powered by TAXITEL.</p>
           </Carousel.Caption>
         </Carousel.Item>
         <Carousel.Item className="p-0">
           <img className="d-block w-100" src={img3} alt="Second slide" />
           <Carousel.Caption className="text-center">
-            <h5 className='text-white'>Experience a Cozy Ambiance</h5>
-            <p className='slide-para2'>Enjoy a relaxing atmosphere that enhances your dining experience.</p>
+            <h5 className='text-white'>Weddings & Special Events</h5>
+            <p className='slide-para2'>Luxury car rentals for your special day, only at TAXITEL.</p>
           </Carousel.Caption>
         </Carousel.Item>
         <Carousel.Item className="p-0">
           <img className="d-block w-100" src={img2} alt="Third slide" />
           <Carousel.Caption className="text-center">
-            <h5 className='text-white'>Exceptional Service Guaranteed</h5>
-            <p className='slide-para3'>Our friendly staff is committed to providing attentive service.</p>
+            <h5 className='text-white'>Reliable Outstation Services</h5>
+            <p className='slide-para3'>Your trusted partner for safe and affordable long-distance rides.</p>
           </Carousel.Caption>
         </Carousel.Item>
       </Carousel>
 
       <div className="row animate-on-scroll">
         <div className="col-md-6 col-12 pt-5 text-center">
-          <h2>Welcome to Our Restaurant</h2>
-          <p className='home-para'>Discover a world of culinary delights and impeccable service.</p>
+          <h2>Welcome to TAXITEL</h2>
+          <p className='home-para'>Kerala’s smart cab rental service for city rides, weddings, and outstation trips.</p>
         </div>
         <div className="col-md-6 col-12 pt-5 text-center">
-          <h2>Our Specialties</h2>
-          <p className='home-para'>Explore our signature dishes crafted with passion and creativity.</p>
+          <h2>Our Services</h2>
+          <p className='home-para'>From sedans to SUVs, TAXITEL offers the right ride for every occasion.</p>
         </div>
       </div>
 
       <div className="row animate-on-scroll">
         <div className="col-md-4 col-12 text-center pt-5">
-          <h3>Delicious Food</h3>
-          <p className='home-para'>Indulge in mouth-watering flavors prepared with fresh, local ingredients.</p>
+          <h3>Quick City Rides</h3>
+          <p className='home-para'>Need a cab in minutes? TAXITEL gets you moving fast.</p>
         </div>
         <div className="col-md-4 col-12 text-center pt-5">
-          <h3>Relaxing Ambiance</h3>
-          <p className='home-para'>Experience a cozy and welcoming atmosphere that enhances your dining experience.</p>
+          <h3>Wedding & Event Rentals</h3>
+          <p className='home-para'>Choose premium vehicles for your unforgettable events.</p>
         </div>
         <div className="col-md-4 col-12 text-center pt-5">
-          <h3>Exceptional Service</h3>
-          <p className='home-para'>Enjoy attentive service from our friendly staff committed to your satisfaction.</p>
+          <h3>24x7 Customer Support</h3>
+          <p className='home-para'>Our team is always here to ensure your trip goes smoothly.</p>
         </div>
       </div>
 
@@ -107,33 +105,33 @@ function Slide() {
 
       <div className="row animate-on-scroll">
         <div className="col-md-12 col-12 pt-5 text-center">
-          <h2>Our Mission</h2>
-          <p className='home-para'>At Harbinger, we are dedicated to providing exceptional dining experiences that delight our guests.</p>
+          <h2>Why Choose TAXITEL?</h2>
+          <p className='home-para'>We combine reliability, affordability, and luxury in one platform.</p>
         </div>
       </div>
 
       <div className="row animate-on-scroll">
         <div className="col-md-4 col-12 text-center pt-5">
-          <img className="w-100" src={img4} alt="Food" />
-          <h4 className="pt-3">Exquisite Cuisine</h4>
-          <p className='home-para'>Explore our diverse menu crafted with seasonal ingredients.</p>
+          <img className="w-100" src={img4} alt="Fleet" />
+          <h4 className="pt-3">Well-Maintained Fleet</h4>
+          <p className='home-para'>All vehicles are regularly serviced for your safety and comfort.</p>
         </div>
         <div className="col-md-4 col-12 text-center pt-5">
-          <img className="w-100" src={img5} alt="Ambiance" />
-          <h4 className="pt-3">Warm Ambiance</h4>
-          <p className='home-para'>Experience a welcoming atmosphere that enhances your dining experience.</p>
+          <img className="w-100" src={img5} alt="Drivers" />
+          <h4 className="pt-3">Professional Drivers</h4>
+          <p className='home-para'>Trained, verified, and courteous drivers at your service.</p>
         </div>
         <div className="col-md-4 col-12 text-center pt-5">
-          <img className="w-100" src={img6} alt="Service" />
-          <h4 className="pt-3">Exceptional Service</h4>
-          <p className='home-para'>Our dedicated staff ensures your satisfaction with attentive service.</p>
+          <img className="w-100" src={img6} alt="Pricing" />
+          <h4 className="pt-3">Transparent Pricing</h4>
+          <p className='home-para'>No hidden charges—pay only for what you book.</p>
         </div>
       </div>
 
       <div className="row animate-on-scroll">
         <div className="col-md-12 col-12 pt-5 text-center">
-          <h2>Book Your Experience</h2>
-          <p className='home-para'>Reserve your table today to enjoy a memorable dining experience at Harbinger.</p>
+          <h2>Book Your Ride Today</h2>
+          <p className='home-para'>Use our simple booking form to schedule a ride with TAXITEL in seconds.</p>
         </div>
       </div>
 
@@ -148,8 +146,8 @@ function Slide() {
 
       <div className="row animate-on-scroll">
         <div className="col-md-12 col-12 pt-5 text-center">
-          <h2>Join Our Community</h2>
-          <p className='home-para'>Follow us on social media to stay updated with our latest offerings and events.</p>
+          <h2>Stay Connected</h2>
+          <p className='home-para'>Follow TAXITEL on social media for updates, offers, and more.</p>
         </div>
       </div>
     </div>

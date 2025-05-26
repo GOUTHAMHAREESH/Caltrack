@@ -13,17 +13,22 @@ function AdminNav() {
       <ul className='Admin-nav-list'>
         <li>
           <NavLink to="/Admin/Res" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Reservations
+            Bookings
           </NavLink>
         </li>
         <li>
           <NavLink to="/Admin/MenuManagement" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Menu Management
+            Cab Management
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/Admin/UserApproval" className={({ isActive }) => (isActive ? 'active' : '')}>
+            User Approvals
           </NavLink>
         </li>
         <li>
           <NavLink to="/Admin/Feedbacks" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Feedbacks
+            Complaints
           </NavLink>
         </li>
       </ul>
@@ -33,5 +38,3 @@ function AdminNav() {
 }
 
 export default AdminNav;
-
-

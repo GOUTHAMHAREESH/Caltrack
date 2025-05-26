@@ -1,39 +1,47 @@
 .date-picker-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 10px;
-    border-radius: 10px;
-    max-width: 400px;
-    margin: auto;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border: 0 4px 6px solid #014137;
-  }
-  
-  .select-container {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-  }
-  
-  select {
-    height: 56px;
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  
-  select:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
-  }
-  
-  .selected-date {
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: auto;
+  background-color: #121212; /* Dark background */
+  box-shadow: 0 2px 8px rgba(255, 111, 0, 0.3); /* Orange glow */
+  border: 2px solid #FF6F00; /* Deep orange border */
+}
+
+.select-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+select {
+  height: 56px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1.5px solid #FF6F00; /* Deep orange border */
+  border-radius: 6px;
+  background-color: #121212; /* Dark background */
+  color: #FFD700; /* Bright yellow text */
+  box-shadow: 0 1px 4px rgba(255, 111, 0, 0.5);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  min-width: 120px;
+}
+
+select:focus {
+  border-color: #FFA040; /* Lighter orange on focus */
+  box-shadow: 0 0 8px #FFA040;
+  outline: none;
+}
+
+.selected-date {
+  font-size: 18px;
+  font-weight: bold;
+  color: #FFD700; /* Bright yellow */
+  margin-top: 10px;
+}

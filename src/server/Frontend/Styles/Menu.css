@@ -1,21 +1,23 @@
 .menuarea {
-  background-color: #e4cdb4;
+  background-color: #121212; /* Dark background */
 }
 
 .menu-card {
-  background-color: #e4cdb4;
-  border: 2px solid #014137;
+  background-color: #1e1e1e; /* Dark gray card bg */
+  border: 2px solid #FFD700; /* Bright yellow border */
   transition: transform 0.3s ease, background-color 0.3s ease;
   height: 100%;
+  color: #FFD700; /* Yellow text */
 }
 
 .menu-card:hover {
   transform: scale(1.06);
-  background-color: #d9c4ab;
+  background-color: #e2dada; /* Slightly lighter dark on hover */
+  color: #e6dede; /* White text on hover for contrast */
 }
 
 .card-text {
-  color: #014137;
+  color: #cbcac4;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
@@ -24,7 +26,7 @@
 }
 
 .card-title {
-  color: #014137;
+  color: #fffffd;
   font-optical-sizing: auto;
   font-weight: 700;
   font-style: normal;
@@ -34,7 +36,7 @@
 }
 
 .border-line {
-  border: 2px solid #014137;
+  border: 2px solid #FFD700;
   height: 100%;
   box-sizing: border-box;
   padding: 1rem;
@@ -48,13 +50,13 @@
   font-weight: 500;
   font-style: normal;
   letter-spacing: 10px;
-  color: #014137;
+  color: #FFD700;
 }
 
 #navitem {
-  background-color: #014137;
-  border: 2px solid #e4cdb4;
-  color: #e4cdb4;
+  background-color: #121212; /* Dark background */
+  border: 2px solid #FFD700; /* Yellow border */
+  color: #FFD700; /* Yellow text */
   text-transform: uppercase;
   padding: 0.5rem 1rem;
   font-weight: bold;
@@ -65,8 +67,8 @@
 }
 
 #navitem:hover {
-  background-color: #e4cdb4;
-  color: #014137;
+  background-color: #FFD700; /* Yellow bg on hover */
+  color: #121212; /* Dark text on hover */
   border-radius: 0;
 }
 
@@ -80,11 +82,11 @@
 
 .menu-div {
   position: fixed;
-  top: 60px; /* Adjust this value according to your main navbar's height */
+  top: 60px; /* Adjust to your navbar height */
   width: 100%;
-  z-index: 1000; /* Ensure it's above other content */
-  background-color: #014137;
-  transition: top 0.3s ease; /* Smooth transition for top position */
+  z-index: 1000;
+  background-color: #121212; /* Dark background */
+  transition: top 0.3s ease;
 }
 
 .menu-top {
@@ -117,10 +119,10 @@
   opacity: 0;
   transform: translateY(50px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  color: #FFD700;
 }
 
 .menu-card.animate {
   opacity: 1;
   transform: translateY(0);
 }
-

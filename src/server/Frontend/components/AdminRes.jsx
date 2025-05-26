@@ -2,142 +2,163 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../Styles/Admin.css';
 
-const Reservations = () => {
-    const [acceptedReservations, setAcceptedReservations] = useState([]);
-    const [pendingReservations, setPendingReservations] = useState([]);
+const Bookings = () => {
+  const [acceptedBookings, setAcceptedBookings] = useState([]);
+  const [pendingBookings, setPendingBookings] = useState([]);
 
-    useEffect(() => {
-        fetchReservations();
-    }, []);
+  useEffect(() => {
+    fetchBookings();
+  }, []);
 
-    const fetchReservations = async () => {
-        try {
-            const response = await axios.get('http://localhost:8081/data');
-            const accepted = response.data.filter(res => res.status === 'accepted');
-            const pending = response.data.filter(res => res.status === 'pending' || res.status === 'declined');
-            setAcceptedReservations(accepted);
-            setPendingReservations(pending);
-        } catch (error) {
-            console.error('Error fetching reservations:', error);
-        }
-    };
+  const fetchBookings = async () => {
+    try {
+      const response = await axios.get('http://localhost:8081/bookings');
+      const accepted = response.data.filter(booking => booking.status === 'accepted');
+      const pending = response.data.filter(
+        booking => booking.status === 'pending' || booking.status === 'declined'
+      );
+      setAcceptedBookings(accepted);
+      setPendingBookings(pending);
+    } catch (error) {
+      console.error('Error fetching bookings:', error);
+    }
+  };
 
-    const handleAccept = async (id) => {
-        try {
-            const response = await axios.put(`http://localhost:8081/data/${id}`, { status: 'accepted' });
-            console.log('Accept response:', response.data);
+  const handleAccept = async (id) => {
+    try {
+      await axios.put(`http://localhost:8081/bookings/${id}`, { status: 'accepted' });
+      const acceptedBooking = pendingBookings.find(b => b.id === id);
+      setPendingBookings(prev => prev.filter(b => b.id !== id));
+      setAcceptedBookings(prev => [...prev, { ...acceptedBooking, status: 'accepted' }]);
+    } catch (error) {
+      console.error('Error accepting booking:', error);
+    }
+  };
 
-            setPendingReservations(prevState => prevState.filter(res => res.id !== id));
-            const acceptedReservation = pendingReservations.find(res => res.id === id);
-            setAcceptedReservations(prevState => [...prevState, { ...acceptedReservation, status: 'accepted' }]);
-        } catch (error) {
-            console.error('Error accepting reservation:', error);
-        }
-    };
+  const handleDecline = async (id) => {
+    try {
+      await axios.put(`http://localhost:8081/bookings/${id}`, { status: 'declined' });
+      fetchBookings();
+    } catch (error) {
+      console.error('Error declining booking:', error);
+    }
+  };
 
-    const handleDecline = async (id) => {
-        try {
-            const response = await axios.put(`http://localhost:8081/data/${id}`, { status: 'declined' });
-            console.log('Decline response:', response.data);
+  const handleRemove = async (id) => {
+    try {
+      // ✅ FIXED DELETE ENDPOINT
+      await axios.delete(`http://localhost:8081/api/bookings/${id}`);
+      setAcceptedBookings(prev => prev.filter(b => b.id !== id));
+      setPendingBookings(prev => prev.filter(b => b.id !== id));
+    } catch (error) {
+      console.error('Error removing booking:', error);
+    }
+  };
 
-            // Fetch updated reservations from the backend
-            await fetchReservations();
-        } catch (error) {
-            console.error('Error declining reservation:', error);
-        }
-    };
+  const formatDate = (date) =>
+    new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
 
-    const handleRemove = async (id) => {
-        try {
-            const response = await axios.delete(`http://localhost:8081/data/${id}`);
-            console.log('Remove response:', response.data);
+  const formatTime = (time) =>
+    new Date(`1970-01-01T${time}`).toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
 
-            setAcceptedReservations(prevState => prevState.filter(res => res.id !== id));
-            setPendingReservations(prevState => prevState.filter(res => res.id !== id));
-        } catch (error) {
-            console.error('Error removing reservation:', error);
-        }
-    };
+  return (
+    <div className="container">
+      <div className="box">
+        <h2 className="reservation-heading">Accepted Bookings</h2>
+        <table className="reservation-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer Name</th>
+              <th>Phone</th>
+              <th>Destination</th>
+              <th>Pickup Date</th>
+              <th>Pickup Time</th>
+              <th>Cab ID</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {acceptedBookings.map((booking) => (
+              <tr key={booking.id}>
+                <td>{booking.id}</td>
+                <td>{booking.username}</td>
+                <td>{booking.phone}</td>
+                <td>{booking.destination}</td>
+                <td>{formatDate(booking.date)}</td>
+                <td>{formatTime(booking.time)}</td>
+                <td>{booking.cabId}</td>
+                <td>Accepted</td>
+                <td>
+                  <button className="button remove" onClick={() => handleRemove(booking.id)}>
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-    return (
-        <div className="container">
-            <div className="box">
-                <h2 className="reservation-heading">Accepted Reservations</h2>
-                <table className="reservation-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Number of People</th>
-                            <th>Request</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {acceptedReservations.map((res) => (
-                            <tr key={res.id}>
-                                <td>{res.id}</td>
-                                <td>{res.name}</td>
-                                <td>{res.date}</td>
-                                <td>{res.time}</td>
-                                <td>{res.num}</td>
-                                <td>{res.request}</td>
-                                <td>Accepted</td>
-                                <td>
-                                    <button className="button remove" onClick={() => handleRemove(res.id)}>Remove</button>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <div className="box">
-                <h2 className="reservation-heading">Pending Reservations</h2>
-                <table className="reservation-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Number of People</th>
-                            <th>Request</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {pendingReservations.map((res) => (
-                            <tr key={res.id}>
-                                <td>{res.id}</td>
-                                <td>{res.name}</td>
-                                <td>{res.date}</td>
-                                <td>{res.time}</td>
-                                <td>{res.num}</td>
-                                <td>{res.request}</td>
-                                <td>{res.status}</td>
-                                <td>
-                                    {res.status === 'pending' && (
-                                        <>
-                                            <button className="button accept" onClick={() => handleAccept(res.id)}>Accept</button>
-                                            <button className="button decline" onClick={() => handleDecline(res.id)}>Decline</button>
-                                        </>
-                                    )}
-                                    {res.status === 'declined' && (
-                                        <button className="button remove" onClick={() => handleRemove(res.id)}>Remove</button>
-                                    )}
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    );
+      <div className="box">
+        <h2 className="reservation-heading">Pending Bookings</h2>
+        <table className="reservation-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer Name</th>
+              <th>Phone</th>
+              <th>Destination</th>
+              <th>Pickup Date</th>
+              <th>Pickup Time</th>
+              <th>Cab ID</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pendingBookings.map((booking) => (
+              <tr key={booking.id}>
+                <td>{booking.id}</td>
+                <td>{booking.username}</td>
+                <td>{booking.phone}</td>
+                <td>{booking.destination}</td>
+                <td>{formatDate(booking.date)}</td>
+                <td>{formatTime(booking.time)}</td>
+                <td>{booking.cabId}</td>
+                <td>{booking.status}</td>
+                <td>
+                  {booking.status === 'pending' ? (
+                    <>
+                      <button className="button accept" onClick={() => handleAccept(booking.id)}>
+                        Accept
+                      </button>
+                      <button className="button decline" onClick={() => handleDecline(booking.id)}>
+                        Decline
+                      </button>
+                    </>
+                  ) : (
+                    <button className="button remove" onClick={() => handleRemove(booking.id)}>
+                      Remove
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 };
 
-export default Reservations;
+export default Bookings;

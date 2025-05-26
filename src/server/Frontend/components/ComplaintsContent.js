@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import '../Styles/Feedback.css'; // Import the CSS file
+import '../Styles/Complaints.css';
 
-function FeedbackContent({ username }) {
+function ComplaintsContent({ username }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -11,23 +11,26 @@ function FeedbackContent({ username }) {
     setError('');
     setSuccess('');
 
-    const feedback = { name: username, message };
+    const complaint = {
+      username, // Replace with selected cab ID if dynamic
+      complaint: message,
+    };
 
     try {
-      const response = await fetch('http://localhost:8081/feedback', {
+      const response = await fetch('http://localhost:8081/api/complaints', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(feedback),
+        body: JSON.stringify(complaint),
       });
 
       const data = await response.json();
       if (response.ok) {
-        setSuccess(data.message);
+        setSuccess(data.message || 'Complaint submitted successfully.');
         setMessage('');
       } else {
-        setError(data.error);
+        setError(data.error || 'Submission failed');
       }
     } catch (error) {
       setError('An error occurred. Please try again later.');
@@ -35,31 +38,31 @@ function FeedbackContent({ username }) {
   };
 
   return (
-    <div className="feedback-container">
-      <h1 className="feedback-title">Feedbacks</h1>
-      <form className="feedback-form" onSubmit={handleSubmit}>
+    <div className="complaints-container">
+      <h1 className="complaints-title">Submit a Complaint</h1>
+      <form className="complaints-form" onSubmit={handleSubmit}>
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="name">Name:</label>
-            <input 
-              type="text" 
-              id="name" 
+            <input
+              type="text"
+              id="name"
               className="form-input"
-              value={username} 
-              readOnly 
+              value={username}
+              readOnly
             />
           </div>
         </div>
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="message">Message:</label>
-            <textarea 
-              id="message" 
-              placeholder='Enter your message'
+            <label htmlFor="message">Complaint:</label>
+            <textarea
+              id="message"
+              placeholder="Enter your complaint"
               className="form-textarea"
-              value={message} 
-              onChange={(e) => setMessage(e.target.value)} 
-              required 
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              required
             />
           </div>
         </div>
@@ -71,4 +74,4 @@ function FeedbackContent({ username }) {
   );
 }
 
-export default FeedbackContent;
+export default ComplaintsContent;

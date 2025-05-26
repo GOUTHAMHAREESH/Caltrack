@@ -1,30 +1,42 @@
 .time-picker-container {
-    display: flex;
-    align-items: center;
-    justify-content: center; /* Align items horizontally in the center */
-    padding: 10px; /* Add padding for better spacing */
-    border-radius: 10px; /* Add some border-radius */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border: 0 4px 6px solid #014137;
-  }
-  
-  .time-select {
-    padding: 8px;
-    font-size: 16px;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-    padding: 15px;
-    margin-right: 10px;
-  }
-  
-  .separator {
-    font-size: 20px;
-    margin: 0 px;
-    color: black;
-    margin-right: 10px;
-  }
-  
-  .Num-Input:focus{
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border: 0 4px 6px solid #014137;
-  }
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  background-color: #121212;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(255, 111, 0, 0.3);
+  max-width: 300px; /* Optional: limits the width */
+}
+
+.time-select {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #FF6F00;
+  border-radius: 8px;
+  background-color: #121212;
+  color: #FFD700;
+  appearance: none;
+  cursor: pointer;
+  min-width: 70px;
+  box-shadow: 0 1px 6px rgba(255, 111, 0, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.time-select:hover,
+.time-select:focus {
+  border-color: #FFA040;
+  box-shadow: 0 0 8px #FFA040;
+  outline: none;
+}
+
+.separator {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0 6px;
+  line-height: 1;
+  user-select: none;
+  color: #FFD700;
+}

@@ -3,61 +3,58 @@ import '../Styles/Cards.css';
 
 const itemData = [
   {
-    img: 'https://images.pexels.com/photos/1234567/pexels-photo-1234567.jpeg',
-    title: 'Delicious Pasta',
-    caption: 'Enjoy a plate of freshly made pasta with creamy sauce.',
+    img: 'https://images.pexels.com/photos/3764986/pexels-photo-3764986.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Luxury Sedan',
+    caption: 'Experience smooth rides with our premium sedans, perfect for business or leisure.',
   },
   {
-    img:'https://images.pexels.com/photos/7190359/pexels-photo-7190359.jpeg',
-    title: 'Fruit Salad',
-    caption: 'Refreshing fruit salad with a mix of seasonal fruits.',
+    img:'https://images.pexels.com/photos/119435/pexels-photo-119435.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Family SUV',
+    caption: 'Spacious SUVs ideal for family trips, equipped with all modern comforts.',
   },
   {
-    img: 'https://images.pexels.com/photos/7627414/pexels-photo-7627414.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Steak Dinner',
-    caption: 'Juicy steak served with roasted vegetables and potatoes.',
+    img: 'https://images.pexels.com/photos/5717041/pexels-photo-5717041.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Executive Pickup',
+    caption: 'Timely and professional pickups for corporate clients and executives.',
   },
   {
-    img: 'https://images.pexels.com/photos/15549488/pexels-photo-15549488/free-photo-of-close-up-of-cupcakes-with-chocolate-icing.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Chocolate Dessert',
-    caption: 'Decadent chocolate dessert topped with fresh berries.',
+    img: 'https://images.pexels.com/photos/2613461/pexels-photo-2613461.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Event Rentals',
+    caption: 'Book stylish vehicles for weddings, parties, and other special occasions.',
   },
   {
-    img: 'https://images.pexels.com/photos/343870/pexels-photo-343870.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Sushi Platter',
-    caption: 'Assortment of sushi rolls with soy sauce and wasabi.',
+    img: 'https://images.pexels.com/photos/32155948/pexels-photo-32155948/free-photo-of-vintage-jeep-on-a-hilltop-overlooking-clouds.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Outstation Trips',
+    caption: 'Reliable outstation travel with well-maintained cabs and expert drivers.',
   },
   {
-    img: 'https://images.pexels.com/photos/15126955/pexels-photo-15126955/free-photo-of-close-up-shot-of-a-slice-of-pizza.jpeg',
-    title: 'Vegetarian Pizza',
-    caption: 'Delicious pizza topped with fresh vegetables and cheese.',
+    img: 'https://images.pexels.com/photos/30326250/pexels-photo-30326250/free-photo-of-classic-car-driving-through-snowy-turkish-mountains.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Budget Rides',
+    caption: 'Affordable and efficient cab options for daily commutes and short trips.',
   },
   {
-    img: 'https://images.pexels.com/photos/1694874/pexels-photo-1694874.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Cup of Coffee',
-    caption: 'Aromatic coffee served in a cozy cafe setting.',
+    img: 'https://images.pexels.com/photos/5647593/pexels-photo-5647593.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Airport Transfers',
+    caption: 'Hassle-free airport drop and pickup services, always on time.',
   },
   {
-    img: 'https://images.pexels.com/photos/16108450/pexels-photo-16108450/free-photo-of-fries-spilled-by-a-cheeseburger.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Burger and Fries',
-    caption: 'Classic burger and fries combo for a satisfying meal.',
+    img: 'https://images.pexels.com/photos/7235561/pexels-photo-7235561.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Weekend Getaways',
+    caption: 'Plan your weekend trips with our flexible and friendly cab packages.',
   },
   {
-    img: 'https://images.pexels.com/photos/14571140/pexels-photo-14571140.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-    title: 'Mediterranean Salad',
-    caption: 'Healthy Mediterranean salad with olives and feta cheese.',
+    img: 'https://images.pexels.com/photos/8230948/pexels-photo-8230948.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Tour Packages',
+    caption: 'Explore Kerala with curated taxi tour packages tailored for every traveler.',
   },
 ];
-
-
-
 
 function Cards() {
   useEffect(() => {
     const options = {
       root: null,
       rootMargin: '0px',
-      threshold: 0.3, // Adjust this threshold as needed
+      threshold: 0.3,
     };
 
     const handleIntersect = (entries, observer) => {

@@ -26,9 +26,14 @@ function ResButtons({ step, setStep, setStatus }) {
   return (
     <div>
       <div className="res-btn-group pb-4">
-        <button className={step === 'Table' ? 'res-button button-under' : 'res-button'} name="Table" onClick={buttonClick}>
-          Find a table
-        </button>
+        <button
+  className={step === 'Table' ? 'res-button button-under' : 'res-button'}
+  name="Table"
+  onClick={buttonClick}
+>
+  Choose Cab
+</button>
+
         <button
           className={step === 'Details' ? 'res-button button-under' : 'res-button'}
           name="Details"

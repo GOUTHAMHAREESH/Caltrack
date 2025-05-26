@@ -6,7 +6,7 @@ export default function Appfooter() {
   return (
     <div className='text-center'>
       <footer className="footer p-4">
-       <p className='footer-text'>@Copyrights<br/><br/>Harbinger 2024</p>
+       <p className='footer-text'>@Copyrights<br/><br/>Taxitel 2025</p>
     </footer>
     </div>
   )

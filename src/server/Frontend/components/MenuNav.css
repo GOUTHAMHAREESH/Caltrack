@@ -1,0 +1,77 @@
+.menu-nav {
+  position: relative;
+  z-index: 10;
+  margin-top: 60px;
+  padding: 1rem;
+  background: linear-gradient(135deg, #121212, #ffd700); /* Black to bright yellow gradient */
+  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3); /* subtle yellow glow */
+  border-radius: 10px;
+}
+
+.filter-form {
+  display: flex;             
+  flex-direction: row;       
+  justify-content: center;   
+  align-items: flex-start;   
+  gap: 1rem;                 
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  width: 220px;              
+  margin: 0 0.5rem;
+}
+
+.filter-label {
+  color: #fff;               /* White text for contrast */
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.filter-select {
+  appearance: none;          
+  background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 0.75rem center/12px 12px; 
+  border: 2px solid #e1e1e1;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  border-color: #ffd700; /* bright yellow focus */
+  box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.4);
+  outline: none;
+}
+
+.filter-select:hover {
+  border-color: #ffc107; /* darker yellow on hover */
+}
+
+@media (max-width: 576px) {
+  .filter-group {
+    width: 45%;            
+  }
+  .menu-nav {
+    padding: 0.75rem;
+  }
+  .filter-form {
+    gap: 2rem;             
+    flex-wrap: wrap;       
+    justify-content: center;
+  }
+}
+
+/* Ensure navbar doesn’t overlap */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}

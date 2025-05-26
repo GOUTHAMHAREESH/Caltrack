@@ -1,11 +1,11 @@
-import React from 'react'
+import React from 'react';
 
-function TableSuccess() {
+function CabSuccess() {
   return (
     <div>
-      <h1 className='text-center p-5 m-5'>Table Booked Successfully</h1>
+      <h1 className='text-center p-5 m-5'>Cab Booked Successfully</h1>
     </div>
-  )
+  );
 }
 
-export default TableSuccess
+export default CabSuccess;

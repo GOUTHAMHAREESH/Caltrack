@@ -1,44 +1,66 @@
-
+/* Animation Classes */
 .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  }
-  
-  .animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  
-  .heading {
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-    color: #e4cdb4;
-    letter-spacing: normal;
-    padding-top: 5rem;
-  }
-  
-  p {
-    font-optical-sizing: auto;
-    font-weight: 500;
-    font-style: normal;
-    color: #e4cdb4;
-    letter-spacing: normal;
-    font-size: x-large;
-  }
-  
-  .vdo {
-    width: 100%;
-    border-radius: 25px;
-  }
-  
-  .pic {
-    border-radius: 60px;
-  }
-  
-  .photo {
-    border-radius: 10px;
-  }
-  
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Headings and Paragraphs */
+.heading {
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--primary-yellow); /* Changed from #e4cdb4 to yellow */
+  letter-spacing: normal;
+  padding-top: 5rem;
+}
+
+p {
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--light-text); /* Changed from #e4cdb4 to light text */
+  letter-spacing: normal;
+  font-size: x-large;
+}
+
+/* Video Styling */
+.vdo {
+  width: 100%;
+  border-radius: 25px;
+  max-height: 500px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5); /* subtle yellow glow */
+}
+
+/* Main Feature Image */
+.pic {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 40px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.7); /* stronger yellow glow */
+}
+
+/* Smaller Grid Images */
+.photo {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4); /* subtle glow */
+}
+
+/* Make rows center-aligned for consistent layout */
+.row {
+  justify-content: center;
+  align-items: center;
+}

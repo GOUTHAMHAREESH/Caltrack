@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Appfooter from '../components/footer';
-import FeedbackContent from '../components/FeedbackContent';
+import ComplaintsContent from '../components/ComplaintsContent'; // Renamed component
 import { CSSTransition } from 'react-transition-group';
-import '../Styles/Feedback.css'; // Import the CSS file for the animation
+import '../Styles/Complaints.css'; // Rename your CSS file accordingly
 
-function Feedbacks({username}) {
+function Complaints({ username }) {
   const [inProp, setInProp] = useState(false);
 
   useEffect(() => {
@@ -14,11 +13,11 @@ function Feedbacks({username}) {
 
   return (
     <div className='Dbg'>
-      <CSSTransition in={inProp} timeout={500} classNames="feedback">
-        <FeedbackContent username={username}/>
+      <CSSTransition in={inProp} timeout={500} classNames="complaints">
+        <ComplaintsContent username={username} />
       </CSSTransition>
     </div>
   );
 }
 
-export default Feedbacks;
+export default Complaints;

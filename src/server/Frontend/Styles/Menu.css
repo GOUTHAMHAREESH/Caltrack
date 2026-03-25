@@ -1,128 +1,113 @@
-.menuarea {
-  background-color: #121212; /* Dark background */
+/* ===== FOOD LOGGING WHITE/BLUE THEME ===== */
+
+/* Form styling */
+.food-logging-form input,
+.food-logging-form button {
+  border: 2px solid var(--primary-blue);
+  color: var(--primary-blue);
+  background-color: var(--white);
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
 }
 
-.menu-card {
-  background-color: #1e1e1e; /* Dark gray card bg */
-  border: 2px solid #FFD700; /* Bright yellow border */
-  transition: transform 0.3s ease, background-color 0.3s ease;
-  height: 100%;
-  color: #FFD700; /* Yellow text */
+.food-logging-form input::placeholder {
+  color: var(--primary-blue);
+  opacity: 0.7;
 }
 
-.menu-card:hover {
-  transform: scale(1.06);
-  background-color: #e2dada; /* Slightly lighter dark on hover */
-  color: #e6dede; /* White text on hover for contrast */
+.food-logging-form input:focus {
+  background-color: var(--light-blue);
+  color: var(--primary-blue);
+  outline: none;
+  box-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
 }
 
-.card-text {
-  color: #cbcac4;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 1rem;
-  line-height: 1.7;
+.food-logging-form button {
+  font-weight: bold;
+  background-color: var(--white);
+  cursor: pointer;
 }
 
-.card-title {
-  color: #fffffd;
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-style: normal;
-  font-size: 1rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.food-logging-form button:hover {
+  background-color: var(--primary-blue);
+  color: var(--white);
 }
 
-.border-line {
-  border: 2px solid #FFD700;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 1rem;
+/* Cards layout */
+.food-card {
+  background-color: var(--white);
+  border: 2px solid var(--primary-blue);
+  color: var(--primary-blue);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  border-radius: 10px;
+}
+
+.food-card:hover {
+  background-color: var(--light-blue);
+  transform: translateY(-5px);
+}
+
+.food-card .card-title {
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+.food-card .card-text {
+  color: var(--dark-text);
+}
+
+/* Image fallback styling */
+.food-card .no-image {
+  height: 180px;
+  background-color: #eee;
+  line-height: 180px;
+  color: #999;
+}
+
+/* Edit/Delete buttons */
+.food-card button.btn-warning {
+  background-color: var(--light-blue);
+  color: var(--primary-blue);
+  border: 1px solid var(--primary-blue);
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.food-card button.btn-warning:hover {
+  background-color: var(--primary-blue);
+  color: var(--white);
+}
+
+.food-card button.btn-danger {
+  background-color: #f44336;
+  color: white;
+  font-weight: 600;
+  border: none;
+}
+
+.food-card button.btn-danger:hover {
+  background-color: #d32f2f;
+}
+
+/* Total calories display */
+.total-calories {
+  color: var(--primary-blue);
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 20px;
   text-align: center;
 }
 
-.Menuhead {
-  text-decoration: underline;
-  text-underline-offset: 0.8rem;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
-  letter-spacing: 10px;
-  color: #FFD700;
-}
+/* Responsive card spacing */
+@media (max-width: 768px) {
+  .food-logging-form input,
+  .food-logging-form button {
+    width: 100%;
+  }
 
-#navitem {
-  background-color: #121212; /* Dark background */
-  border: 2px solid #FFD700; /* Yellow border */
-  color: #FFD700; /* Yellow text */
-  text-transform: uppercase;
-  padding: 0.5rem 1rem;
-  font-weight: bold;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  border-radius: 0;
-  transition: background-color 0.3s ease-in, color 0.3s ease-in;
-}
-
-#navitem:hover {
-  background-color: #FFD700; /* Yellow bg on hover */
-  color: #121212; /* Dark text on hover */
-  border-radius: 0;
-}
-
-.menu-nav {
-  display: flex;
-  justify-content: center;
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-}
-
-.menu-div {
-  position: fixed;
-  top: 60px; /* Adjust to your navbar height */
-  width: 100%;
-  z-index: 1000;
-  background-color: #121212; /* Dark background */
-  transition: top 0.3s ease;
-}
-
-.menu-top {
-  padding-top: 6rem;
-}
-
-.menu-cards-enter {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-
-.menu-cards-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 500ms, transform 500ms;
-}
-
-.menu-cards-exit {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.menu-cards-exit-active {
-  opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 500ms, transform 500ms;
-}
-
-.menu-card {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  color: #FFD700;
-}
-
-.menu-card.animate {
-  opacity: 1;
-  transform: translateY(0);
+  .food-card {
+    margin-bottom: 20px;
+  }
 }

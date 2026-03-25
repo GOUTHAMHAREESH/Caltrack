@@ -2,73 +2,70 @@
   position: relative;
   z-index: 10;
   margin-top: 60px;
-  padding: 1rem;
-  background: linear-gradient(135deg, #121212, #ffd700); /* Black to bright yellow gradient */
-  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3); /* subtle yellow glow */
-  border-radius: 10px;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #ffffff, #c8f7c5); /* Light green to white */
+  box-shadow: 0 4px 12px rgba(0, 128, 0, 0.15); /* soft green glow */
+  border-radius: 12px;
+  border: 1px solid #b2d8b2;
 }
 
 .filter-form {
-  display: flex;             
-  flex-direction: row;       
-  justify-content: center;   
-  align-items: flex-start;   
-  gap: 1rem;                 
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .filter-group {
   display: flex;
   flex-direction: column;
-  width: 220px;              
-  margin: 0 0.5rem;
+  width: 250px;
+  margin: 0.5rem 0;
 }
 
 .filter-label {
-  color: #fff;               /* White text for contrast */
+  color: #2e7d32; /* Dark green text */
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
 }
 
 .filter-select {
-  appearance: none;          
-  background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 0.75rem center/12px 12px; 
-  border: 2px solid #e1e1e1;
+  appearance: none;
+  background: #ffffff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>') no-repeat right 0.75rem center/12px 12px;
+  border: 2px solid #a5d6a7;
   border-radius: 8px;
-  padding: 0.75rem;
+  padding: 0.6rem 1rem;
   font-size: 1rem;
-  color: #333;
+  color: #2e7d32;
   transition: border-color 0.3s, box-shadow 0.3s;
   cursor: pointer;
 }
 
 .filter-select:focus {
-  border-color: #ffd700; /* bright yellow focus */
-  box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.4);
+  border-color: #66bb6a;
+  box-shadow: 0 0 0 0.25rem rgba(102, 187, 106, 0.3);
   outline: none;
 }
 
 .filter-select:hover {
-  border-color: #ffc107; /* darker yellow on hover */
+  border-color: #4caf50;
 }
 
 @media (max-width: 576px) {
   .filter-group {
-    width: 45%;            
+    width: 100%;
   }
   .menu-nav {
-    padding: 0.75rem;
-  }
-  .filter-form {
-    gap: 2rem;             
-    flex-wrap: wrap;       
-    justify-content: center;
+    padding: 1rem;
   }
 }
 
-/* Ensure navbar doesn’t overlap */
+/* Fix navbar overlap */
 .navbar {
   position: fixed;
   top: 0;

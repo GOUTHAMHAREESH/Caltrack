@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import axios from 'axios';
+
+// Admin components are now handled through Admin.jsx
 import Home from './server/Frontend/Pages/Home';
 import Users from './server/Frontend/Pages/Gallery';
 import Menu from './server/Frontend/Pages/Menu';
-import './server/Frontend/Styles/main.css';
 import About from './server/Frontend/Pages/About';
+import Reservation from './server/Frontend/Pages/ActivityLogger';
+import Login from './server/Frontend/Pages/Login';
+import Admin from './server/Frontend/Pages/Admin';
+import BMICalculator from './server/Frontend/Pages/BMICalculator';
+import HealthGoalsPage from './server/Frontend/components/HealthGoalsPage';
+
 import Appfooter from './server/Frontend/components/footer';
 import Nav from './server/Frontend/components/Nav';
 import NavScrolled from './server/Frontend/components/NavScrolled';
-import Reservation from './server/Frontend/Pages/Reservation';
-import Login from './server/Frontend/Pages/Login';
-import Admin from './server/Frontend/Pages/Admin';
-import Feedbacks from './server/Frontend/Pages/Feedbacks';
+import LoginNav from './server/Frontend/components/LoginNav';
+
+import './server/Frontend/Styles/main.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import UserDashboard from './server/Frontend/Pages/UserDashboard';
-import ApproveUsers from './server/Frontend/Pages/ApproveUsers';
-
-
-
-
 
 function App() {
   const [navbar, setNavbar] = useState(false);
@@ -27,13 +27,13 @@ function App() {
   const [username, setUsername] = useState('');
   const location = useLocation();
 
-  // Check for existing session on mount
+  // Check login on app load
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     const storedUsername = localStorage.getItem('username');
+
     if (storedToken && storedUsername) {
-      // Verify token with backend (optional)
-      axios.get('http://localhost:8081/verify-token', {
+      axios.get('http://localhost:8082/verify-token', {
         headers: { Authorization: `Bearer ${storedToken}` }
       })
         .then(() => {
@@ -43,50 +43,49 @@ function App() {
         .catch(() => {
           localStorage.removeItem('token');
           localStorage.removeItem('username');
+          localStorage.removeItem('userId');
           setIsLoggedIn(false);
           setUsername('');
         });
     }
   }, []);
 
-  // Axios interceptor to handle 401/500 errors
+  // Axios interceptor
   useEffect(() => {
     const interceptor = axios.interceptors.response.use(
-      response => response,
-      error => {
-        if (error.response && (error.response.status === 401 || error.response.status === 500)) {
-          if (error.config.url !== 'http://localhost:8081/book') {
+      res => res,
+      err => {
+        if (
+          err.response &&
+          (err.response.status === 401 || err.response.status === 500)
+        ) {
+          if (err.config.url !== 'http://localhost:8082/book') {
             localStorage.removeItem('token');
             localStorage.removeItem('username');
+            localStorage.removeItem('userId');
             setIsLoggedIn(false);
             setUsername('');
             window.location = '/Login';
           }
         }
-        return Promise.reject(error);
+        return Promise.reject(err);
       }
     );
     return () => axios.interceptors.response.eject(interceptor);
   }, []);
 
-  const changeNav = () => {
-    if (window.scrollY > 150) {
-      setNavbar(true);
-    } else {
-      setNavbar(false);
-    }
-  };
-
+  // Navbar scroll effect
   useEffect(() => {
-    window.addEventListener('scroll', changeNav);
-    return () => {
-      window.removeEventListener('scroll', changeNav);
+    const changeNav = () => {
+      setNavbar(window.scrollY > 150);
     };
+    window.addEventListener('scroll', changeNav);
+    return () => window.removeEventListener('scroll', changeNav);
   }, []);
 
-  const isAdminPage = location.pathname.startsWith('/Admin');
+  const isAdminPage = location.pathname.startsWith('/admin');
+  const isLoginPage = location.pathname === '/Login';
 
-  // Handle user login
   const handleLogin = (username, token) => {
     setIsLoggedIn(true);
     setUsername(username);
@@ -94,44 +93,76 @@ function App() {
     localStorage.setItem('username', username);
   };
 
-  // Handle user logout
   const handleLogout = () => {
     setIsLoggedIn(false);
     setUsername('');
     localStorage.removeItem('token');
     localStorage.removeItem('username');
+    localStorage.removeItem('userId');
     window.location = '/Login';
   };
 
+  const PrivateRoute = ({ element }) => {
+    const token = localStorage.getItem('token');
+    return token ? element : <Navigate to="/Login" />;
+  };
+
   return (
-    <div className='back'>
+    <div className="back">
+      {/* Navbars */}
       {!isAdminPage && (
         <>
-          <div className={navbar ? 'nav-hide' : 'nav'}>
-            <Nav setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
-          </div>
-          <div className={navbar ? 'nav-scrolled' : 'nav-scrolled-hide'}>
-            <NavScrolled setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
-          </div>
+          {isLoginPage ? (
+            <LoginNav setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
+          ) : (
+            <div className="navbar-wrapper">
+              <div style={{ display: navbar ? 'none' : 'block' }}>
+                <Nav setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
+              </div>
+              <div style={{ display: navbar ? 'block' : 'none' }}>
+                <NavScrolled setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogout={handleLogout} />
+              </div>
+            </div>
+          )}
         </>
       )}
-      <div className='pt-5 mt-5'>
+
+      {/* Page Content */}
+      <div className={!isAdminPage && !isLoginPage ? 'pt-5 mt-5' : ''}>
         <Routes>
+          <Route
+            path="/Login"
+            element={
+              isLoggedIn ? (
+                <Navigate to="/" />
+              ) : (
+                <Login
+                  username={username}
+                  setUsername={setUsername}
+                  setIsLoggedIn={setIsLoggedIn}
+                  isLoggedIn={isLoggedIn}
+                  handleLogin={handleLogin}
+                />
+              )
+            }
+          />
+          <Route path="/admin/*" element={<Admin />} />
           <Route path="/" element={<Home />} />
           <Route path="/Gallery" element={<Users />} />
-          <Route path="/Menu" element={<Menu navbar={navbar} />} />
-          <Route path="/Feedbacks" element={<Feedbacks username={username} />} />
-          <Route path="/Reservation" element={<Reservation username={username} isLoggedIn={isLoggedIn} />} />
-          <Route path="/About" element={<About />} />
-          <Route path="/Login" element={<Login username={username} setUsername={setUsername} setIsLoggedIn={setIsLoggedIn} isLoggedIn={isLoggedIn} handleLogin={handleLogin} />} />
-          <Route path="/Admin/*" element={<Admin />} />
-          <Route path="/UserDashboard" element={<UserDashboard username={username} />} />
-          <Route path="/Admin/UserApproval" element={<ApproveUsers />} />
+          <Route path="/Menu" element={<PrivateRoute element={<Menu navbar={navbar} />} />} />
+          <Route path="/bmi" element={<PrivateRoute element={<BMICalculator />} />} />
+          <Route path="/Reservation" element={<PrivateRoute element={<Reservation username={username} isLoggedIn={isLoggedIn} />} />} />
+          <Route path="/About" element={<PrivateRoute element={<About />} />} />
+          <Route path="/health-goals" element={<PrivateRoute element={<HealthGoalsPage />} />} />
         </Routes>
       </div>
-      <footer className=''>
-        <Appfooter />
-      </footer>
+
+      {/* Footer */}
+      {!isLoginPage && (
+        <footer>
+          <Appfooter />
+        </footer>
+      )}
     </div>
   );
 }

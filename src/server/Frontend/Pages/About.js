@@ -1,5 +1,5 @@
 import React from 'react'
-import AbtImg from '../components/AbtContent'
+import AbtImg from '../components/CalorieSummaryDashboard'
 
 function About() {
   return (

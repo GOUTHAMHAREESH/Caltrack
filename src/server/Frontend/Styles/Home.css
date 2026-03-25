@@ -1,50 +1,77 @@
-.border {
-  border-radius: 20px;
+/* General container background and text */
+.home {
+  background-color: #ffffff; /* White background */
+  color: #007bffb3; /* Bright semi-transparent blue text */
+  min-height: 100vh;
 }
 
-.carousel-control-next, .carousel-control-prev {
-  width: 1%;
+/* Rounded corners for carousel images */
+.carousel-item img {
+  border-radius: 15px;
+  max-height: 400px;
+  object-fit: cover;
 }
 
-.footer-text {
-  font-size: medium;
-  color: #FFD700; /* Bright yellow */
+/* Carousel control buttons */
+.carousel-control-next,
+.carousel-control-prev {
+  filter: brightness(100%); /* normal brightness for blue */
+  width: 5%;
+  color: #007bffb3; /* Bright semi-transparent blue for controls */
 }
 
-/* Scroll animation */
+/* Caption styling */
+.carousel-caption h3 {
+  font-weight: 700;
+  color: #007bffb3; /* Bright semi-transparent blue text */
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8); /* subtle white shadow */
+}
+
+.carousel-caption p {
+  font-size: 1.1rem;
+  color: #007bffb3;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* Paragraphs */
+.home-para {
+  font-size: 1.15rem;
+  color: #007bffb3; /* Bright semi-transparent blue */
+}
+
+/* Animations */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
-.animate {
+.animate-on-scroll.animate {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* Headings inside animate-on-scroll */
-.animate-on-scroll h1,
 .animate-on-scroll h2,
 .animate-on-scroll h3,
-.animate-on-scroll h4,
-.animate-on-scroll h6 {
-  color: #FFD700; /* Yellow headings for black background */
+.animate-on-scroll h4 {
+  color: #007bffb3; /* Bright semi-transparent blue */
+  font-weight: 700;
+  margin-bottom: 15px;
 }
 
-/* Paragraphs */
-.home-para {
-  font-size: large;
-  color: #FFD700; /* Yellow text */
+/* Videos styling */
+video {
+  border-radius: 12px;
+  box-shadow: 0 8px 15px #007bffb3; /* subtle bright blue shadow */
+  max-height: 350px;
+  object-fit: cover;
 }
 
-.slide-para1 {
-  font-size: large;
-  color: #000000; /* Black text for light backgrounds */
-}
-
-.slide-para2,
-.slide-para3 {
-  font-size: large;
-  color: #FFD700; /* Yellow text on dark background */
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .carousel-item img,
+  video {
+    max-height: 250px;
+  }
 }

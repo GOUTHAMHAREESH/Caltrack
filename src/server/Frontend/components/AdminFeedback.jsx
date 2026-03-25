@@ -1,65 +1,99 @@
 import React, { useEffect, useState } from 'react';
-import '../Styles/Admin.css';
+
 
 function AdminFeedback() {
-  const [feedbacks, setFeedbacks] = useState([]);
+  const [bookings, setBookings] = useState([]);
   const [error, setError] = useState('');
+  const [responses, setResponses] = useState({});
 
   useEffect(() => {
-    const fetchFeedbacks = async () => {
+    const fetchBookings = async () => {
       try {
-        const response = await fetch('http://localhost:8081/api/complaints');
+        const response = await fetch('http://localhost:8082/api/bookings');
         const data = await response.json();
         if (response.ok) {
-          setFeedbacks(data);
+          setBookings(data);
+
+          const initialResponses = {};
+          data.forEach(bk => {
+            initialResponses[bk.id] = bk.adminResponse || '';
+          });
+          setResponses(initialResponses);
         } else {
-          setError(data.error || 'Failed to load feedbacks.');
+          setError(data.error || 'Failed to load bookings.');
         }
       } catch (error) {
-        setError('An error occurred while fetching feedbacks. Please try again later.');
+        setError('An error occurred while fetching bookings.');
       }
     };
 
-    fetchFeedbacks();
+    fetchBookings();
   }, []);
 
-  const deleteFeedback = async (id) => {
+  const handleResponseChange = (id, value) => {
+    setResponses(prev => ({
+      ...prev,
+      [id]: value
+    }));
+  };
+
+  const submitResponse = async (id) => {
+    const responseText = responses[id] || '';
     try {
-      const response = await fetch(`http://localhost:8081/api/complaints/${id}`, {
-        method: 'DELETE',
+      const res = await fetch(`http://localhost:8082/api/bookings/${id}/response`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminResponse: responseText }),
       });
-      if (response.ok) {
-        setFeedbacks(prev => prev.filter(fb => fb.id !== id));
+
+      if (!res.ok) {
+        const data = await res.json();
+        setError(data.error || 'Failed to submit response.');
       } else {
-        const data = await response.json();
-        setError(data.error || 'An error occurred while deleting the feedback.');
+        setError('');
+        alert('Response submitted successfully.');
       }
     } catch (error) {
-      setError('An error occurred while deleting the feedback. Please try again later.');
+      setError('An error occurred while submitting the response.');
     }
   };
 
   return (
     <div className='container-padding'>
       <div className="admin-feedback-container">
-        <h1 className="admin-feedback-title pt-5 mt-4">Customer Complaints</h1>
+        <h1 className="admin-feedback-title pt-5 mt-4">Customer Bookings & Responses</h1>
         {error && <p className="error-message">{error}</p>}
         <div className="feedback-list">
-          {feedbacks.map(feedback => (
-            <div key={feedback.id} className="feedback-item">
-              <button 
-                className="delete-button" 
-                onClick={() => deleteFeedback(feedback.id)}
+          {bookings.map(booking => (
+            <div key={booking.id} className="feedback-item">
+              <h2 className="feedback-name">Username: {booking.username}</h2>
+              <p><strong>Cab ID:</strong> {booking.cabId}</p>
+              <p><strong>From:</strong> {booking.pickupLocation}</p>
+              <p><strong>To:</strong> {booking.dropLocation}</p>
+              <p><strong>Date:</strong> {booking.date}</p>
+              <p><strong>Status:</strong> {booking.status}</p>
+
+              <label htmlFor={`response-${booking.id}`}><strong>Admin Response:</strong></label>
+              <textarea
+                id={`response-${booking.id}`}
+                value={responses[booking.id] || ''}
+                onChange={(e) => handleResponseChange(booking.id, e.target.value)}
+                placeholder="Write your response here..."
+                rows={3}
+                className="response-textarea"
+              />
+              <button
+                className="submit-response-button"
+                onClick={() => submitResponse(booking.id)}
               >
-                &times;
+                Submit Response
               </button>
-              <h2 className="feedback-name">Username: {feedback.username}</h2>
-              <p className="feedback-message">
-                <strong>Complaint : </strong>{feedback.complaint}<br />
-                
-              </p>
-              {/* If you add a timestamp column like `created_at`, you can show time here */}
-              {/* <p className="feedback-date">{new Date(feedback.created_at).toLocaleString()}</p> */}
+
+              {booking.adminResponse && (
+                <p className="existing-response">
+                  <strong>Previous Response:</strong> {booking.adminResponse}
+                </p>
+              )}
             </div>
           ))}
         </div>

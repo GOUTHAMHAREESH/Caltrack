@@ -8,63 +8,73 @@ import {
   useNavigate
 } from "react-router-dom";
 
-// Import your logo image
-import taxitelLogo from '../images/Taxitel-logo.png';
+import CalTrackLogo from '../images/CalTrack-logo.png';
 
 function NavScrolled({ isLoggedIn, setIsLoggedIn }) {
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('username');
     setIsLoggedIn(false);
     navigate('/Login');
   };
 
   return (
-    <div className='p-3 mx-auto row' id='header'>
-      <img
-        alt="Taxitel logo"
-        className="img-responsive-scrolled logo-top d-block p-3 col-md-2"
-        src={taxitelLogo}
-      />
-      <ul className='scrolled-nav col-md-10'>
-        <li id="scrolled-item" className={location.pathname === '/' ? 'active' : ''}>
-          <NavLink to="/">Home</NavLink>
-        </li>
+    <div className="nav-scrolled-container d-flex align-items-center justify-content-between px-4 py-2" id="header">
+      {/* Logo */}
+      <div className="nav-logo" onClick={() => navigate('/')}>
+        <img
+          src={CalTrackLogo}
+          alt="CalTrack Logo"
+        />
+      </div>
 
-        <li id="scrolled-item" className={location.pathname === '/Gallery' ? 'active' : ''}>
-          <NavLink to="/Gallery">Gallery</NavLink>
-        </li>
-
-        <li id="scrolled-item" className={location.pathname === '/Menu' ? 'active' : ''}>
-          <NavLink to="/Menu">Available Cabs</NavLink>
-        </li>
-
-        {isLoggedIn && (
-          <li id="scrolled-item" className={location.pathname === '/Feedbacks' ? 'active' : ''}>
-            <NavLink to="/Feedbacks">Feedbacks</NavLink>
+      {/* Navigation Links */}
+      <nav className="nav-links">
+        <ul>
+          <li className={location.pathname === '/' ? 'active' : ''}>
+            <NavLink to="/">Home</NavLink>
           </li>
-        )}
+          <li className={location.pathname === '/Gallery' ? 'active' : ''}>
+            <NavLink to="/Gallery">Gallery</NavLink>
+          </li>
+          {isLoggedIn && (
+            <>
+              <li className={location.pathname === '/Menu' ? 'active' : ''}>
+                <NavLink to="/Menu">Daily Intake</NavLink>
+              </li>
+              <li className={location.pathname === '/Reservation' ? 'active' : ''}>
+                <NavLink to="/Reservation">Activity Log</NavLink>
+              </li>
+              <li className={location.pathname === '/About' ? 'active' : ''}>
+                <NavLink to="/About">Calorie Summary</NavLink>
+              </li>
+              <li className={location.pathname === '/bmi' ? 'active' : ''}>
+                <NavLink to="/bmi">BMI Calculator</NavLink>
+              </li>
+              <li className={location.pathname === '/health-goals' ? 'active' : ''}>
+                <NavLink to="/health-goals">Health Goals</NavLink>
+              </li>
+            </>
+          )}
+        </ul>
+      </nav>
 
-        <li id="scrolled-item" className={location.pathname === '/Reservation' ? 'active' : ''}>
-          <NavLink to="/Reservation">Cab Booking</NavLink>
-        </li>
-
-        <li id="scrolled-item" className={location.pathname === '/About' ? 'active' : ''}>
-          <NavLink to="/About">About</NavLink>
-        </li>
-
+      {/* Login / Logout Button */}
+      <div className="nav-btn">
         {isLoggedIn ? (
-          <>
-            <li id="sidebar" className={location.pathname === '/UserDashboard' ? 'active' : ''}>
-              <NavLink to="/UserDashboard">User Dashboard</NavLink>
-            </li>
-            <button type="button" className='login' onClick={handleLogout}>Logout</button>
-          </>
+          <button type="button" className="login" onClick={handleLogout}>
+            Logout
+          </button>
         ) : (
-          <Link to='/Login'><button type="button" className='login'>Login</button></Link>
+          <Link to="/Login">
+            <button type="button" className="login">Login</button>
+          </Link>
         )}
-      </ul>
+      </div>
     </div>
   );
 }

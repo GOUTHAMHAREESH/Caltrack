@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import MenuCards from '../components/MenuCards';
+import React, { useState, useEffect, useRef } from 'react';
+import MenuCards from '../components/FoodLogger';
 import '../Styles/main.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import MenuNav from '../components/MenuNav';
 import { CSSTransition } from 'react-transition-group';
 import '../Styles/Menu.css';
 
@@ -13,26 +12,32 @@ function Menu({ navbar }) {
     vehicleType: ''
   });
 
+  const nodeRef = useRef(null); // 👈 Step 1: Create ref
+
   useEffect(() => {
-    setInProp(true); // Trigger the animation when the component is mounted
+    setInProp(true); // Trigger animation
   }, []);
 
   const handleFilterChange = (newFilter) => {
-    console.log('Menu.jsx: handleFilterChange called with:', JSON.stringify(newFilter, null, 2));
-    setFilters(prev => {
-      const updatedFilters = { ...prev, ...newFilter };
-      console.log('Menu.jsx: New filters state:', JSON.stringify(updatedFilters, null, 2));
-      return updatedFilters;
-    });
+    setFilters(prev => ({ ...prev, ...newFilter }));
   };
 
   return (
     <div className="back">
       <div>
-        <MenuNav onFilterChange={handleFilterChange} navbar={navbar} />
         <div>
-          <CSSTransition in={inProp} timeout={500} classNames="menu-cards">
-            <MenuCards key={`${filters.fuelType}-${filters.vehicleType}`} filters={filters} />
+          <CSSTransition
+            in={inProp}
+            timeout={500}
+            classNames="menu-cards"
+            nodeRef={nodeRef} // 👈 Step 2: Pass nodeRef
+          >
+            <div ref={nodeRef}> {/* 👈 Step 3: Wrap child in div with ref */}
+              <MenuCards
+                key={`${filters.fuelType}-${filters.vehicleType}`}
+                filters={filters}
+              />
+            </div>
           </CSSTransition>
         </div>
       </div>

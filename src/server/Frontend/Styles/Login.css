@@ -1,9 +1,9 @@
 .container-div {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Changed from center to start */
+    align-items: flex-start; /* keep start for top alignment */
     min-height: 100vh;
-    padding-top: 80px; /* Push content below the navbar */
+    padding-top: 80px; /* Push content below navbar */
     background-image: url('../images/Loginbg.jpg');
     background-size: cover;
     background-position: center;
@@ -11,7 +11,6 @@
     transform: translateY(-20px);
     transition: opacity 500ms, transform 500ms;
 }
-
 
 .container-div.loaded {
     opacity: 1;
@@ -22,61 +21,63 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 100vh; /* added for vertical centering */
+    width: 100%;
     background-size: cover;
     background-position: center;
+    padding: 20px; /* optional padding for small screens */
 }
 
 .logbox {
     width: 420px;
     background-color: rgba(18, 18, 18, 0.85);
-    border: 2px solid #FFD700;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    border: 2px solid #1E90FF; /* Dodger Blue border */
+    box-shadow: 0 0 15px rgba(30, 144, 255, 0.5); /* Blue shadow */
     backdrop-filter: blur(30px);
     border-radius: 20px;
-    padding: 30px 30px; /* Reduced from 50px 40px */
+    padding: 40px 30px 60px; /* added bottom padding for success message */
     font-family: "Poppins", sans-serif;
     position: relative;
-    color: #FFD700;
+    color: white; /* White text */
 }
-
 
 .logbox h1 {
     font-size: 36px;
     text-align: center;
     margin-bottom: 30px;
-    color: #FFD700; /* Yellow heading */
+    color: #1E90FF; /* Dodger Blue heading */
 }
 
 .input-box {
     position: relative;
     width: 100%;
-    height: 45px; /* Reduced from 50px */
-    margin-bottom: 20px; /* Reduced from 30px */
+    /* Increase height to accommodate padding */
+    height: 50px;
+    margin-bottom: 20px;
 }
-
 
 .input-box input {
     border-radius: 40px;
     width: 100%;
     height: 100%;
     background: transparent;
-    border: 1px solid #FFD700; /* Yellow border */
+    border: 1px solid white; /* White border */
     outline: none;
     font-size: 16px;
     color: white; /* White input text */
-    padding: 20px 45px 20px 20px;
+    padding: 10px 45px 10px 20px; /* reduced vertical padding */
+    
 }
 
 .input-box input::placeholder {
-    color: #FFD700; /* Yellow placeholders */
+    color: #1E90FF; /* Dodger Blue placeholders */
 }
 
-.input-box:focus {
-    outline: none;
-    border: 2px solid #fff; /* White border on focus */
+.input-box input:focus {
+    border: 2px solid #1E90FF; /* Blue border on focus */
 }
 
-.input-box:focus::placeholder {
+.input-box input:focus::placeholder {
     color: transparent;
 }
 
@@ -85,28 +86,41 @@
     right: 20px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 16px;
-    color: #FFD700; /* Yellow icons */
+    font-size: 18px; /* slightly bigger */
+    color: #1E90FF; /* Blue icons */
+}
+
+.input-box span {
+    position: absolute;
+    bottom: -18px;
+    left: 20px;
+    font-size: 12px;
+    color: #FF4C4C; /* bright red for errors */
 }
 
 .logbox button {
     width: 100%;
     height: 45px;
-    background-color: #FFD700; /* Yellow button */
+    background-color: #1E90FF; /* Dodger Blue button */
     border: none;
     outline: none;
     border-radius: 40px;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+    box-shadow: 0 0 15px rgba(30, 144, 255, 0.7);
     cursor: pointer;
     font-size: 16px;
-    color: #121212; /* Dark text on yellow */
+    color: white; /* White text on button */
     font-weight: 700;
     transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
-.logbox button:hover {
-    background-color: #014137; /* Dark green on hover */
-    color: #FFD700; /* Yellow text on dark hover */
+.logbox button:hover:not(:disabled) {
+    background-color: #003366; /* Darker navy blue on hover */
+    color: #1E90FF; /* Dodger Blue text on hover */
+}
+
+.logbox button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .logbox .register-link {
@@ -119,34 +133,34 @@
 .register-link p a {
     text-decoration: none;
     font-weight: 600;
-    color: #FFD700;
+    color: #1E90FF; /* Blue links */
 }
 
 .register-link p a:hover {
     text-decoration: underline;
-    color: #fff;
+    color: white;
 }
 
 .register-link p {
     font-size: 14px;
-    color: #ddd;
+    color: #ccc; /* Light gray */
 }
 
 .admin-link {
     font-size: large;
     text-align: center;
-    color: #FFD700;
+    color: #1E90FF; /* Blue */
     cursor: pointer;
 }
 
 .admin-link span {
     text-decoration: underline;
-    color: #FFD700;
+    color: #1E90FF;
     transition: color 0.2s ease-in-out;
 }
 
 .admin-link span:hover {
-    color: #fff;
+    color: white;
 }
 
 .success-message {
@@ -158,6 +172,97 @@
 }
 
 .success-message p {
-    color: #FFD700;
+    color: #1E90FF;
     font-size: 20px;
 }
+
+/* Optional: style file input for consistent look */
+.input-box input {
+    font-size: 18px;       /* slightly larger */
+    line-height: 1.4;      /* better text spacing */
+    padding: 12px 45px 12px 20px; /* vertically balanced padding */
+}
+/* ... your existing CSS above remains unchanged ... */
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-bottom: 20px;
+    overflow: hidden; /* prevent dropdown arrow overflow */
+    border-radius: 40px; /* keep same rounding */
+}
+
+/* Existing input styles */
+.input-box input {
+    border-radius: 40px;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 1px solid white;
+    outline: none;
+    font-size: 16px;
+    color: white;
+    padding: 10px 45px 10px 20px;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 12px 45px 12px 20px;
+    box-sizing: border-box;
+}
+
+/* Add styles for select dropdown */
+.input-box select {
+    background-color: rgba(18, 18, 18, 0.85); /* same as logbox background */
+    color: white; /* make sure text is white */
+    /* keep other styles from before */
+    border-radius: 40px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid white;
+    outline: none;
+    font-size: 18px;
+    padding: 12px 45px 12px 20px;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    backdrop-filter: blur(30px); /* match the blur effect */
+}
+
+/* Placeholder color for select is tricky - you can style disabled option */
+.input-box select option[disabled] {
+    color: #1E90FF;
+}
+
+/* Focus style */
+.input-box select:focus {
+    border: 2px solid #1E90FF;
+    color: white;
+}
+
+/* Placeholder focus effect not supported for select but consistent border change */
+
+/* Icon for dropdown arrow */
+.input-box .icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #1E90FF;
+    pointer-events: none; /* let clicks go through to select */
+}
+.full-login {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  min-height: 100vh;
+}
+.login-background {
+  min-height: 100vh;
+  background-color: #f8f9fa; /* Or a dark shade if preferred */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+

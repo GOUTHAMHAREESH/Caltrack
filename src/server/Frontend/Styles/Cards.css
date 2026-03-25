@@ -12,12 +12,12 @@
   overflow: hidden; /* Hide overflowing content */
   background-color: #121212; /* Dark background for cards */
   border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3); /* subtle yellow glow */
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3); /* subtle blue glow */
   transition: box-shadow 0.3s ease;
 }
 
 .card:hover {
-  box-shadow: 0 8px 16px rgba(255, 215, 0, 0.6);
+  box-shadow: 0 8px 16px rgba(0, 123, 255, 0.6);
 }
 
 .card:hover .card-overlay {
@@ -41,7 +41,7 @@
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 0.7); /* darker overlay */
-  color: #FFD700; /* bright yellow text */
+  color: #007bff; /* bright blue text */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -58,14 +58,14 @@
   position: relative; /* Ensure content inside card is positioned relative to the card */
   z-index: 1; /* Ensure content is above overlay */
   padding: 15px;
-  color: #FFD700; /* bright yellow */
+  color: #007bff; /* bright blue */
 }
 
 .custom-title {
   font-size: 1.2rem;
   font-weight: bold;
   margin-bottom: 10px;
-  color: #FFD700; /* bright yellow */
+  color: #007bff; /* bright blue */
 }
 
 .custom-text {

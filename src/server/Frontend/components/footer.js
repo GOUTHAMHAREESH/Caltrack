@@ -1,13 +1,14 @@
-import React from 'react'
+import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import '../Styles/Home.css'
+import '../Styles/Footer.css'; // use a separate footer file
 
 export default function Appfooter() {
   return (
-    <div className='text-center'>
-      <footer className="footer p-4">
-       <p className='footer-text'>@Copyrights<br/><br/>Taxitel 2025</p>
+    <footer className="footer bg-primary text-white text-center">
+      <div className="container py-3">
+        <p className="mb-1">&copy; 2025 CalTrack</p>
+        <small>All rights reserved.</small>
+      </div>
     </footer>
-    </div>
-  )
+  );
 }

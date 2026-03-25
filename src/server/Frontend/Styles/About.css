@@ -15,7 +15,7 @@
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
-  color: var(--primary-yellow); /* Changed from #e4cdb4 to yellow */
+  color: var(--primary-blue); /* changed from yellow */
   letter-spacing: normal;
   padding-top: 5rem;
 }
@@ -24,7 +24,7 @@ p {
   font-optical-sizing: auto;
   font-weight: 500;
   font-style: normal;
-  color: var(--light-text); /* Changed from #e4cdb4 to light text */
+  color: var(--light-text); /* keep same */
   letter-spacing: normal;
   font-size: x-large;
 }
@@ -35,7 +35,7 @@ p {
   border-radius: 25px;
   max-height: 500px;
   object-fit: cover;
-  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5); /* subtle yellow glow */
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5); /* subtle blue glow */
 }
 
 /* Main Feature Image */
@@ -45,7 +45,7 @@ p {
   height: auto;
   border-radius: 40px;
   object-fit: cover;
-  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.7); /* stronger yellow glow */
+  box-shadow: 0 4px 20px #007 bffb3; /* stronger blue glow */
 }
 
 /* Smaller Grid Images */
@@ -56,7 +56,7 @@ p {
   margin-bottom: 20px;
   border-radius: 10px;
   object-fit: cover;
-  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4); /* subtle glow */
+  box-shadow: 0 3px 10px rgba(0, 123, 255, 0.4); /* subtle blue glow */
 }
 
 /* Make rows center-aligned for consistent layout */
